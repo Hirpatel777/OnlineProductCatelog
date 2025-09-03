@@ -1,0 +1,45 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewBag.Title = "Welcome To " + ViewBag.CustomerUserMessage;
+}
+<h2>Product List Welcome to : @TempData["CustomerUserMessage"]</h2>
+
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Product Description</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Price</td>
+                <td>
+                    @item.Quantity
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@Url.Content("~/images/" + item.ImageUrl)" alt="Model Image" style="width:100px; height:auto;" />
+                        @*<img src="@Url.Action("GetImage", new { id = item.Id })" width="200" height="200" alt="Image Not Availanle" class="img-fluid" />*@
+                    }
+
+                </td>
+                <td>
+                    <a asp-action="AddToCart" asp-route-id="@item.Id">AddToCart</a> |
+                    <a asp-action="Increase" asp-route-id="@item.Id">Increase</a>
+                    <a asp-action="Decrease" asp-route-id="@item.Id">Decrease</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

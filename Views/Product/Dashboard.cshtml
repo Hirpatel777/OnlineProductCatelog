@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Product>
+@{
+    ViewBag.Title = "Index";
+}
+<h2>Car Model List</h2>
+<form method="get">
+    <input type="text" name="searchModelName" placeholder="Search by Model Name" value="" />
+    <input type="text" name="searchModelCode" placeholder="Search by Model Code" value="" />
+    <select name="sortOrder">
+        <option value="DateOfManufacturing" selected>Date of Manufacturing</option>
+
+    </select>
+    <button type="submit">Search</button>
+</form>
+<br />
+<a asp-controller="Product" asp-action="Create">Create New</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product Name</th>
+            <th>Product Description</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Image</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.Price</td>
+                <td>
+                   @item.Quantity
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ImageUrl))
+                    {
+                        <img src="@Url.Content("~/images/" + item.ImageUrl)" alt="Model Image" style="width:100px; height:auto;" />
+                        @*<img src="@Url.Action("GetImage", new { id = item.Id })" width="200" height="200" alt="Image Not Availanle" class="img-fluid" />*@
+                    }
+
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

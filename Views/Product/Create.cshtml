@@ -1,0 +1,43 @@
+﻿@model Product
+@{
+    ViewBag.Title = "Create";
+}
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="Name" class="control-label"></label>
+        <input asp-for="Name" class="form-control" type="text" placeholder="Product Name" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    @* <input asp-for="Name" placeholder="Product Name" /> *@
+    <div class="form-group">
+        <label asp-for="Description" class="control-label"></label>
+        <input asp-for="Description" class="form-control" type="text" />
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    @* <textarea asp-for="Description"></textarea> *@
+    <div class="form-group">
+        <label asp-for="Price" class="control-label"></label>
+        <input asp-for="Price" class="form-control" type="number" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+    @* <input asp-for="Price" type="number" /> *@
+    <div class="form-group">
+        <label asp-for="Quantity" class="control-label"></label>
+        <input asp-for="Quantity" class="form-control" type="number" />
+        <span asp-validation-for="Quantity" class="text-danger"></span>
+    </div>
+    @* <input asp-for="Quantity" type="number" /> *@
+    <div class="form-group">
+    <label asp-for="ImageUrl" class="control-label"></label>
+        <input type="file" id="image" name="image" class="form-control" />
+    <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+    <button type="submit">Add Product</button>
+</form>
+@section Scripts
+{
+    @{
+        <partial name="_ValidationScriptsPartial" />
+    }
+}
